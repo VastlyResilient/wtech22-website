@@ -1,0 +1,47 @@
+{
+ "unit": "minisplit",
+ "aspect": "16:9",
+ "image": "r7-u-minisplit-end.webp",
+ "film": "r7-u-minisplit-open (last frame)",
+ "measuredOn": "the last frame of the open film (centres as fractions of width and height, top-left origin), measured with a 5% grid on the frame; the orbit film starts on this frame, so callouts hold at the open/orbit hand-off and fade as the orbit turns.",
+ "checkedOnFilm": true,
+ "parts": [
+  {
+   "name": "Front panel",
+   "line": "Lifts up so you can clean the filters.",
+   "x": 0.4,
+   "y": 0.39
+  },
+  {
+   "name": "Air filters",
+   "line": "Catch dust; rinse them every few weeks.",
+   "x": 0.35,
+   "y": 0.47
+  },
+  {
+   "name": "Indoor coil",
+   "line": "Cools or heats the room air passing over it.",
+   "x": 0.46,
+   "y": 0.48
+  },
+  {
+   "name": "Blower wheel",
+   "line": "Draws room air in and pushes it back out.",
+   "x": 0.36,
+   "y": 0.605
+  },
+  {
+   "name": "Louvre",
+   "line": "Steers the air up, down and across the room.",
+   "x": 0.37,
+   "y": 0.705
+  }
+ ],
+ "phone": {
+  "mode": "letterbox",
+  "x0": 0.06,
+  "w": 0.94,
+  "bandHeight": 0.3366,
+  "map": "phone_x = (x - x0) / w; phone_y = 0.5 + (y - 0.5) * bandHeight (the 16:9 band x0..x0+w is scaled to the phone width and centred; above and below it is padded backdrop)"
+ }
+}

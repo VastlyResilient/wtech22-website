@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className='js';document.documentElement.dataset.facts=(/[?&]facts=([abc])/.exec(location.search)||[0,'b'])[1];(function(){var m=/[?&]info=([0-4])/.exec(location.search),v=m?m[1]:'0';try{if(m)sessionStorage.setItem('info',v);else v=sessionStorage.getItem('info')||'0'}catch(e){}document.documentElement.dataset.info=v})();(function(){['about','gallery'].forEach(function(n){var m=new RegExp('[?&]'+n+'=([0-3])').exec(location.search),v=m?m[1]:'3';try{if(m)sessionStorage.setItem(n,v);else v=sessionStorage.getItem(n)||'3'}catch(e){}document.documentElement.dataset[n]=v})})()</script>
+<title>How your system works | wtech22 Heating and Cooling, Trumbull, CT</title>
+<meta name="description" content="A furnace, a boiler, a heat pump and a ductless mini split, taken apart in plain words: what each part does, what to look for and which sounds mean call. wtech22 Heating and Cooling, Trumbull, CT.">
+<!-- TEST DEMO: not for search engines, not in the sitemap -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#053a64">
+<!-- Every link and asset below is relative, so this folder works wherever it sits one level below the site root
+     (served at /wtech22-website/units/ today; at /units/ on a root-path copy). The page's own media live in ./img/. -->
+<link rel="icon" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="fetch" href="img/films.json" crossorigin>
+<link rel="preconnect" href="https://wtech22-assistant-production.up.railway.app" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+<script src="../js/assist.js" defer></script>
+<!-- Not loaded on this demo: js/track.js (the owner dashboard's visit counter) and js/variants.js. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","name":"How your system works","description":"A furnace, a boiler, a heat pump and a ductless mini split, taken apart in plain words.","isPartOf":{"@type":"WebSite","name":"wtech22 Heating and Cooling"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"../"},{"@type":"ListItem","position":2,"name":"How your system works"}]}]}</script>
+<!-- "How your system works" for wtech22 (TEST DEMO, 2026-12-12), modelled on the Climate Home Solutions units page (rounds 6-8),
+     in wtech22's own look: the site's header, footer, site.css, Geist + Inter, pill buttons and square labels.
+     Each unit: one of wtech22's real job photos, then a pinned stage: an "open" film scrubbed by scroll and an "orbit" film you can turn
+     by dragging sideways (./img/films.json: <unit>-open / <unit>-orbit; part positions from ./img/<unit>-parts.json), then
+     How it works / What to look for / Sounds to notice / Safety or Care, and a close with Call / Book.
+     Only transform / opacity / clip-path move; no live filters on big layers. -->
+<style>
+/* Everything here is scoped to this page: hw- prefixes, or classes site.css does not use. */
+:root {
+  --hw-hair: rgb(5 58 100 / 0.16);
+  --hw-mute: #48677d;
+  --hw-e-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hw svg.i { width: 1em; height: 1em; flex: 0 0 auto; }
+.hw h1, .hw h2, .hw h3 { text-wrap: balance; }
+.hw p { text-wrap: pretty; }
+.hw-ml { display: block; overflow: hidden; padding: 0.14em 0 0.16em; margin: -0.14em 0 -0.16em; }
+.hw-ml + .hw-ml { margin-top: -0.30em; }
+.hw-mi { display: block; }
+.hw-wrap { width: min(100% - 80px, var(--max)); margin: 0 auto; }
+.hw .lab em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--teal); }
+
+/* ================= FIRST SCREEN: the site's inner-page header (.phead), with an index of the four systems on the right ================= */
+.hw-intro { min-height: 100vh; min-height: 100svh; align-items: flex-end; padding-bottom: clamp(36px, 6vh, 72px); }
+.hw-intro > .in { align-items: flex-end; }
+.hw-intro h1 { max-width: 760px; }
+.hw-intro .sub { max-width: 560px; font-size: 17px; line-height: 25px; }
+.uidx { flex: 0 1 460px; min-width: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hw-hair); }
+.uidx a { display: grid; grid-template-columns: 36px minmax(0, 1fr) 18px; align-items: baseline; gap: 12px; padding: 16px 0 15px; border-bottom: 1px solid var(--hw-hair); color: var(--navy); }
+.uidx em { font: 400 13px/16px Geist, sans-serif; font-style: normal; letter-spacing: 0.04em; color: var(--teal); font-variant-numeric: tabular-nums; }
+.uidx .hw-t { display: block; min-width: 0; }
+.uidx b { display: block; font: 300 clamp(21px, 1.7vw, 26px)/1.15 Geist, sans-serif; letter-spacing: -0.02em; color: var(--ink); transition: transform 700ms var(--hw-e-out); }
+.uidx .hw-t > span { display: block; margin-top: 4px; font: 300 14.5px/1.4 Inter, sans-serif; color: var(--navy); }
+.uidx svg { width: 16px; height: 16px; align-self: center; opacity: 0.5; transition: transform 700ms var(--hw-e-out), opacity 500ms var(--hw-e-out); }
+.uidx a:hover b { transform: translateX(4px); }
+.uidx a:hover svg { transform: translateY(3px); opacity: 1; }
+
+/* ================= STICKY SUB-NAV: the site's white pill; the dark marker slides (clip-path) to the system you're reading ================= */
+.subnav { position: sticky; top: 96px; z-index: 40; display: flex; width: max-content; max-width: calc(100% - 20px); margin: 0 auto; padding: 4px; border-radius: 99px; background: #fff; box-shadow: 0 10px 30px -14px rgb(3 31 37 / 0.28); }
+.subnav a { position: relative; z-index: 1; padding: 8px 18px; border-radius: 99px; color: var(--ink); font: 300 15px/20px Inter, sans-serif; letter-spacing: -0.15px; white-space: nowrap; text-align: center; transition: color 500ms var(--hw-e-out); }
+.subnav a.on { color: #fff; }
+.subnav__ind { position: absolute; inset: 4px; z-index: 0; border-radius: 99px; background: var(--ink); clip-path: inset(0 100% 0 0 round 99px); transition: clip-path 700ms var(--hw-e-out); }
+.subhold { height: clamp(36px, 5vw, 70px); }
+
+/* ================= ONE UNIT ================= */
+.unit { position: relative; }
+.unit + .unit { margin-top: clamp(40px, 6vw, 100px); }
+/* 1. the promise: label, headline, one sentence. On desktop units.js moves it into the pinned stage, beside the job photo
+   (never over the film: it leaves before the film opens); on phones and portrait screens it stays here, above the stage. */
+.u-leadwrap { padding: clamp(60px, 7vw, 120px) 0 clamp(30px, 4vw, 60px); }
+.u-leadwrap.is-empty { display: none; }
+.u-lead .lab { margin: 0 0 clamp(18px, 2vw, 26px); }
+.u-lead h2 { margin: 0; max-width: 760px; font: 300 clamp(40px, 4.4vw, 72px)/1.02 Geist, sans-serif; letter-spacing: -0.035em; color: var(--navy); }
+.u-lead > p:last-child { max-width: 520px; margin: clamp(18px, 2vw, 26px) 0 0; font: 300 clamp(16px, 1.2vw, 19px)/1.5 Inter, sans-serif; color: var(--navy); }
+.u-in > .u-lead { position: absolute; left: 0; top: 0; z-index: 4; width: 440px; pointer-events: none; will-change: transform, opacity; }
+.u-in > .u-lead h2 { font-size: clamp(34px, 3.2vw, 56px); }
+.u-in > .u-lead > p:last-child { font-size: clamp(16px, 1.1vw, 18px); }
+/* the job: a real wtech22 photo of this kind of system, sitting exactly where the unit stands in the film's first frame. It irises open as
+   the stage arrives, then dissolves into frame 0 in the same rounded window, and that window grows into the whole stage. */
+.u-job { position: absolute; left: 0; top: 0; z-index: 3; margin: 0; pointer-events: none; }
+.u-job__f { position: absolute; inset: 0; overflow: hidden; border-radius: 12px; background: rgb(5 58 100 / 0.08); box-shadow: 0 30px 60px -40px rgb(3 31 37 / 0.5); will-change: clip-path, opacity; }
+.u-job__f picture, .u-job__f img { display: block; width: 100%; height: 100%; }
+.u-job__f img { object-fit: cover; will-change: transform; }
+.u-job figcaption { position: absolute; left: 0; right: 0; top: calc(100% + 12px); display: flex; gap: 10px; font: 300 13.5px/1.4 Inter, sans-serif; color: var(--navy); will-change: opacity; }
+.u-job figcaption b { flex: none; font-weight: 500; color: var(--ink); }
+/* the parts for screen readers (the labels on the stage are drawn for the eye) */
+.u-parts { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 2. the unit, opened up and turnable: pinned; scroll is the playhead (runs with Reduce Motion on); a sideways drag turns it.
+   touch-action pan-y: a vertical swipe always scrolls the page, a sideways one turns the unit. Depth layers move by transform/opacity only. */
+.u-film { position: relative; height: 560vh; height: 560lvh; }
+.u-stage { position: sticky; top: 0; height: 100vh; height: 100lvh; will-change: clip-path; outline: none; }
+.u-in { position: absolute; inset: 0; overflow: hidden; background: transparent; will-change: clip-path; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.u-in.can-turn { cursor: grab; }
+.u-in.is-turning { cursor: grabbing; }
+.u-stage:focus-visible .u-in::after { content: ""; position: absolute; inset: 10px; z-index: 5; border-radius: 22px; box-shadow: inset 0 0 0 2px var(--blue); pointer-events: none; }
+.u-cam { position: absolute; inset: 0; transform-origin: 50% 62%; will-change: transform; }
+.u-cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; will-change: clip-path; }
+/* a soft key light that drifts across the unit as it opens and turns (a static gradient; only its transform and opacity move) */
+.u-light { position: absolute; top: 0; bottom: 0; left: -20%; z-index: 1; width: 140%; pointer-events: none; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(ellipse 34% 52% at 36% 34%, rgb(255 246 232 / 0.32), rgb(255 246 232 / 0.11) 55%, rgb(255 246 232 / 0) 100%), radial-gradient(ellipse 30% 40% at 82% 78%, rgb(5 30 60 / 0.07), rgb(5 30 60 / 0) 100%); }
+/* the quiet hint: two lines in one place, crossfaded by the scroll; gone for good after the first turn */
+.u-hint { position: absolute; left: 0; right: 0; bottom: calc(100lvh - 100svh + clamp(22px, 4.4vh, 44px)); z-index: 3; display: grid; justify-items: center; margin: 0; color: var(--ink); font: 400 13px/1 Inter, sans-serif; letter-spacing: 0.01em; pointer-events: none; transition: opacity 700ms var(--hw-e-out); }
+.u-hint > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 9px; opacity: 0; text-shadow: 0 0 12px rgb(255 255 255 / 0.95), 0 0 3px rgb(255 255 255 / 0.9); white-space: nowrap; }
+.u-hint svg.i { font-size: 15px; opacity: 0.8; }
+.u-hint.dk { color: #fff; }
+.u-hint.dk > span { text-shadow: 0 0 12px rgb(0 0 0 / 0.7), 0 0 3px rgb(0 0 0 / 0.55); }
+.u-hint .hf { display: none; }
+.no-turn .u-hint .ht, .no-turn .u-hint .hb { display: none; }
+html.turned .u-hint { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .u-hint .hc { display: none; } .u-hint .hf { display: inline; } }
+.u-tag { position: absolute; left: clamp(24px, 4.5vw, 80px); bottom: calc(100lvh - 100svh + clamp(28px, 5vh, 60px)); z-index: 3; margin: 0; pointer-events: none; opacity: 0; }
+.u-tag .lab b { background: var(--navy); }
+.u-tag.dk .lab { color: rgb(255 255 255 / 0.8); }
+.u-tag.dk .lab b { background: #fff; }
+.u-tag.dk strong { color: #fff; }
+.u-tag strong { display: block; margin-top: 8px; font: 300 clamp(26px, 2.4vw, 40px)/1 Geist, sans-serif; letter-spacing: -0.03em; color: var(--ink); }
+.u-calls { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.co { position: absolute; left: 0; top: 0; }
+.co__dot { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85); transform: scale(0); }
+.co__lead { position: absolute; left: 0; top: 0; height: 1px; background: rgb(10 10 10 / 0.6); transform-origin: 0 50%; transform: scaleX(0); }
+.co__lab { position: absolute; width: max-content; max-width: 220px; color: var(--ink); opacity: 0; text-shadow: 0 0 12px rgb(255 255 255 / 0.95), 0 0 3px rgb(255 255 255 / 0.95); }
+.co__lab::before { content: ""; position: absolute; inset: -14px -18px; z-index: -1; border-radius: 40px; background: radial-gradient(closest-side, rgb(240 244 248 / 0.62), rgb(240 244 248 / 0)); pointer-events: none; }
+.co.dk .co__lab { color: #fff; text-shadow: 0 0 12px rgb(0 0 0 / 0.75), 0 0 3px rgb(0 0 0 / 0.6); }
+.co.dk .co__lab span { color: rgb(255 255 255 / 0.86); }
+.co.dk .co__lab::before { background: radial-gradient(closest-side, rgb(6 8 14 / 0.5), rgb(6 8 14 / 0)); }
+.co.dk .co__dot { background: #fff; box-shadow: 0 0 0 2px rgb(6 8 14 / 0.5); }
+.co.dk .co__lead { background: rgb(255 255 255 / 0.78); }
+.co__lab b { display: block; font: 500 14.5px/1.25 Geist, sans-serif; letter-spacing: -0.005em; }
+.co__lab span { display: block; margin-top: 3px; font: 400 13px/1.38 Inter, sans-serif; color: #1f3a50; }
+.co.r .co__lab { text-align: left; }
+.co.l .co__lab { text-align: right; }
+.co.t .co__lab, .co.b .co__lab { text-align: center; }
+/* phones: the name runs into its sentence ("Burners: a hot igniter lights the gas…"), so each label takes fewer lines */
+.co.il .co__lab b, .co.il .co__lab span { display: inline; }
+.co.il .co__lab b::after { content: ":"; }
+.co.il .co__lab span { margin-left: 0.3em; }
+.co.il .co__lab { line-height: 1.38; }
+.co.sm .co__lab b { font-size: 13.5px; }
+.co.sm .co__lab span { font-size: 12.5px; line-height: 1.34; }
+
+/* 3. what you can do with it: square label left, rows right (the site's .lrow rhythm, no cards) */
+.grid2 { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; }
+.grid2 > .lab { align-self: start; padding-top: 6px; }
+.u-body { padding: clamp(50px, 5vw, 90px) 0 0; }
+.blk2 + .blk2 { margin-top: clamp(48px, 5vw, 84px); }
+.hw-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 44px); margin: 0; padding: 0; list-style: none; }
+.hw-steps li { position: relative; padding-top: 18px; }
+.hw-steps li > i { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgb(5 58 100 / 0.32); transform-origin: left; }
+.hw-steps em { display: block; margin-bottom: 10px; font: 400 13px/16px Geist, sans-serif; font-style: normal; letter-spacing: 0.04em; color: var(--teal); font-variant-numeric: tabular-nums; }
+.hw-steps p { margin: 0; font: 300 clamp(16px, 1.15vw, 18.5px)/1.5 Inter, sans-serif; color: var(--navy); }
+.signs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 56px); margin: 0; padding: 0; list-style: none; }
+.signs li { position: relative; padding: 14px 0 14px 22px; font: 300 clamp(15.5px, 1.05vw, 17px)/1.5 Inter, sans-serif; color: var(--navy); }
+.signs li::before { content: ""; position: absolute; left: 2px; top: 25px; width: 7px; height: 1px; background: var(--navy); }
+.signs li > i { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--hw-hair); transform-origin: left; }
+.signs b { font-weight: 500; color: var(--ink); }
+.snd { margin: 0; }
+.snd__h, .snd__r { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(18px, 2.4vw, 44px); }
+.snd__h { padding-bottom: 10px; font: 400 12px/16px Geist, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal); }
+.snd__r { position: relative; padding: 16px 0; }
+.snd__r > i { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--hw-hair); transform-origin: left; }
+.snd__r:last-child { border-bottom: 1px solid var(--hw-hair); }
+.snd__s { font: 300 clamp(18px, 1.35vw, 22px)/1.25 Geist, sans-serif; letter-spacing: -0.015em; color: var(--ink); }
+.snd__m { font: 300 15px/1.5 Inter, sans-serif; color: var(--navy); }
+.snd__d { font: 500 15px/1.5 Inter, sans-serif; color: var(--ink); }
+.snd__d.ok { color: #2f6b4a; }
+.safe { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.safe li { position: relative; padding: 2px 0 2px 20px; font: 300 clamp(15.5px, 1.05vw, 17px)/1.5 Inter, sans-serif; color: var(--navy); }
+.safe li::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: var(--blue); }
+.safe b { font-weight: 500; color: var(--ink); }
+.u-close { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; margin-top: clamp(56px, 6vw, 100px); padding-top: clamp(28px, 3vw, 44px); border-top: 1px solid var(--hw-hair); }
+.u-close h3 { margin: 0; max-width: 720px; font: 300 clamp(30px, 3.2vw, 52px)/1.06 Geist, sans-serif; letter-spacing: -0.03em; color: var(--navy); }
+.u-close__act { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.u-src { margin: 22px 0 0; font: 300 12px/1.7 Inter, sans-serif; color: var(--hw-mute); }
+.u-src a { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: color 500ms var(--hw-e-out); }
+.u-src a:hover { color: var(--ink); }
+.u-end { height: clamp(60px, 7vw, 120px); }
+
+/* ================= RESPONSIVE (the site's own breakpoints are 1100 and 810; the films switch to the phone set below 860) ================= */
+@media (max-width: 1099.98px) {
+  .uidx { flex-basis: 380px; }
+  .grid2 { grid-template-columns: 180px minmax(0, 1fr); column-gap: 28px; }
+}
+@media (max-width: 980px) {
+  .hw-steps { grid-template-columns: 1fr; gap: 0; }
+  .hw-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 14px 0; }
+  .hw-steps em { margin: 3px 0 0; }
+  .grid2 { grid-template-columns: 1fr; }
+  .grid2 > .lab { margin-bottom: 14px; padding-top: 0; }
+}
+@media (max-width: 860px) {
+  .subnav { top: 76px; width: calc(100% - 20px); }
+  .subnav a { flex: 1 1 0; min-width: 0; padding: 8px 4px; font-size: 14px; }
+  .u-leadwrap { padding: 44px 0 30px; }
+  .u-lead h2 { font-size: clamp(34px, 9.4vw, 52px); }
+  .u-film { height: 540vh; height: 540lvh; }
+  .u-tag { left: 16px; bottom: calc(100lvh - 100svh + 14px); }
+  .u-tag strong { display: none; }
+}
+@media (max-width: 809.98px) {
+  .hw-wrap { width: calc(100% - 40px); }
+  .hw-intro { padding-bottom: 32px; }
+  .hw-intro .sub { font-size: 16px; line-height: 23px; }
+  .uidx { flex: none; width: 100%; }
+  .uidx a { padding: 13px 0 12px; grid-template-columns: 30px minmax(0, 1fr) 18px; }
+  .uidx b { font-size: 21px; }
+  .uidx .hw-t > span { font-size: 13.5px; }
+  /* the site's call / book dock covers the bottom of the stage on phones: the hint and the tag sit above it */
+  .u-hint { bottom: calc(100lvh - 100svh + 86px); }
+  .u-tag { bottom: calc(100lvh - 100svh + 84px); }
+}
+@media (max-width: 760px) {
+  .signs { grid-template-columns: 1fr; }
+  .snd__h { display: none; }
+  .snd__r { grid-template-columns: 1fr; row-gap: 4px; padding: 14px 0; }
+  .snd__s { font-size: 19px; }
+  .snd__m, .snd__d { font-size: 14.5px; }
+  .snd__d::before { content: "\2192\00a0"; }
+  .u-close { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .u-close h3 { font-size: 30px; }
+  .u-close__act { width: 100%; }
+  .u-close__act .btn { flex: 1 1 auto; justify-content: center; }
+}
+@media (max-width: 359.98px) {
+  .subnav a { font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="atmo" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<header class="hdr dark" id="hdr" data-over="light">
+  <nav class="pill" aria-label="Main"><a href="../services">Services</a><a href="../about-us">About</a><a href="../gallery">Gallery</a><a href="../financing">Financing</a><a href="../blog">Blog</a><a href="../contact-us">Contact</a></nav>
+  <a class="logo" href="../" aria-label="wtech22 Heating and Cooling, home"><img class="lw" src="../img/logo-h-white.webp" alt="" width="718" height="152"><img class="lc" src="../img/logo-h.webp" alt="" width="718" height="152"></a>
+  <div class="acts"><a class="btn dark" href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(475) 422-4628</a><a class="btn light" href="../book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Book online</a><a class="btn dark call-s" href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</a><button class="kebab" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+</header>
+<div class="menu" id="menu" aria-hidden="true"><div class="sheet" role="dialog" aria-label="Menu">
+  <nav class="mlist" aria-label="Menu">
+    <a class="mi" href="../">Home</a>
+    <div class="mgrp"><button type="button" class="mi mtog" aria-expanded="false" aria-controls="m-services">Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="mpanel" id="m-services"><div class="mpin"><div class="mgrid"><a href="../heat-pumps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg><span>Heat Pumps</span></a><a href="../boilers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Boilers</span></a><a href="../furnaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 8c2-3-2-3 0-6"/><path d="M15.5 8c2-3-2-3 0-6"/><path d="M6 10h.01"/><path d="M6 14h.01"/><path d="M10 16v-4"/><path d="M14 16v-4"/><path d="M18 16v-4"/><path d="M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/><path d="M5 20v2"/><path d="M19 20v2"/></svg><span>Furnaces</span></a><a href="../Commercial-Heating-and-Cooling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /></svg><span>Commercial</span></a><a href="../ductwork-cleaning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 8h12"/><path d="M18.3 17.7a2.5 2.5 0 0 1-3.16 3.83 2.53 2.53 0 0 1-1.14-2V12"/><path d="M6.6 15.6A2 2 0 1 0 10 17v-5"/></svg><span>Ductwork</span></a><a href="../hvac-maintenance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></svg><span>Maintenance</span></a><a href="../water-heaters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" /></svg><span>Water Heaters</span></a><a href="../Oil-tank-removal-and-installation-service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="15" y1="22" y2="22" /> <line x1="4" x2="14" y1="9" y2="9" /> <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18" /> <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5" /></svg><span>Oil Tanks</span></a><a href="../hvac-heat-repair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Heating Repair</span></a></div><a class="mall" href="../services">See all services</a></div></div></div>
+    <a class="mi" href="../about-us">About</a><a class="mi" href="../gallery">Gallery</a><a class="mi" href="../financing">Financing</a><a class="mi" href="../blog">Blog</a><a class="mi" href="../contact-us">Contact</a>
+    <div class="mgrp"><button type="button" class="mi mtog" aria-expanded="false" aria-controls="m-contact">Get in touch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="mpanel" id="m-contact"><div class="mpin"><div class="mgrid">
+        <a href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a><a href="sms:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Text us</span></a>
+        <a href="../book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><span>Book online</span></a><a href="mailto:wsanchez@wtech22.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email</span></a>
+        <button type="button" data-assist aria-controls="assist-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg><span>Ask wtech22</span></button><a href="https://www.google.com/maps?cid=18257740628509021355" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Directions</span></a>
+      </div><p class="mnote">Call or text (475) 422-4628</p></div></div></div>
+  </nav>
+  <p class="mfoot">Veteran-owned heating and cooling in Trumbull, CT since 2012. CT License S1-0403521 · BBB A+.</p>
+</div></div>
+<main id="main" class="hw">
+  <section class="phead hw-intro" id="top" aria-labelledby="page-title"><div class="in">
+    <div>
+      <a class="rate rise" href="https://www.google.com/maps?cid=18257740628509021355" target="_blank" rel="noopener"><span class="st" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg></span><span>5.0 on Google · 123 reviews</span></a>
+      <h1 id="page-title" class="rise">How your system works</h1>
+      <p class="sub rise">Before you call, see what's inside. A furnace, a boiler, a heat pump and a ductless mini split, taken apart in plain words: what each part does, what to look for, and which sounds mean it's time to call.</p>
+      <div class="meta-row rise"><div><b>Service area</b>Trumbull &amp; Fairfield County</div><div><b>License</b>CT License S1-0403521</div><div><b>Since 2012</b>Veteran-owned</div></div>
+      <div class="acts2 rise"><a class="btn dark" href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (475) 422-4628</a><a class="btn line" href="../book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Book online</a></div>
+    </div>
+    <ul class="uidx rise" id="uidx" aria-label="The four systems">
+      <li data-u="furnace"><a href="#furnace"><em>01</em><span class="hw-t"><b>Furnace</b><span>Burners, blower and the air in your ducts.</span></span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 149.66l-72 72a8 8 0 0 1-11.32 0l-72-72a8 8 0 0 1 11.32-11.32L120 196.69V40a8 8 0 0 1 16 0v156.69l58.34-58.35a8 8 0 0 1 11.32 11.32z"/></svg></a></li>
+      <li data-u="boiler"><a href="#boiler"><em>02</em><span class="hw-t"><b>Boiler</b><span>Radiators, hot taps and the pressure gauge.</span></span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 149.66l-72 72a8 8 0 0 1-11.32 0l-72-72a8 8 0 0 1 11.32-11.32L120 196.69V40a8 8 0 0 1 16 0v156.69l58.34-58.35a8 8 0 0 1 11.32 11.32z"/></svg></a></li>
+      <li data-u="heatpump"><a href="#heatpump"><em>03</em><span class="hw-t"><b>Heat pump</b><span>Coil, compressor and the winter defrost.</span></span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 149.66l-72 72a8 8 0 0 1-11.32 0l-72-72a8 8 0 0 1 11.32-11.32L120 196.69V40a8 8 0 0 1 16 0v156.69l58.34-58.35a8 8 0 0 1 11.32 11.32z"/></svg></a></li>
+      <li data-u="minisplit"><a href="#minisplit"><em>04</em><span class="hw-t"><b>Ductless mini split</b><span>Filters, the wall unit and its drain.</span></span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66 149.66l-72 72a8 8 0 0 1-11.32 0l-72-72a8 8 0 0 1 11.32-11.32L120 196.69V40a8 8 0 0 1 16 0v156.69l58.34-58.35a8 8 0 0 1 11.32 11.32z"/></svg></a></li>
+    </ul>
+  </div></section>
+
+  <nav class="subnav" id="subnav" aria-label="Systems on this page">
+    <span class="subnav__ind" id="subInd" aria-hidden="true"></span>
+    <a href="#furnace" data-u="furnace">Furnace</a><a href="#boiler" data-u="boiler">Boiler</a><a href="#heatpump" data-u="heatpump">Heat pump</a><a href="#minisplit" data-u="minisplit">Mini split</a>
+  </nav>
+  <div class="subhold" aria-hidden="true"></div>
+
+  <div id="units">
+  <!-- ============================== FURNACE ============================== -->
+  <section class="unit" id="furnace" data-unit="furnace" aria-labelledby="furnace-h">
+    <div class="hw-wrap u-leadwrap">
+      <div class="u-lead">
+        <p class="lab" data-rise><b></b><em class="u-num">01</em><span>Gas furnace</span></p>
+        <h2 id="furnace-h" data-lines>Warm air to every room on a cold morning.</h2>
+        <p data-rise>A gas furnace heats air and sends it through your ducts. Here is what happens inside each time the heat comes on.</p>
+      </div>
+    </div>
+    <div class="u-film">
+      <div class="u-stage" role="group" aria-roledescription="turnable view" tabindex="0" aria-label="A model gas furnace opening up: its doors come away to show the burners and the blower. Scroll to open it; once its turning film is in, drag sideways or use the left and right arrow keys to turn it.">
+        <div class="u-in">
+          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i>
+            <figure class="u-job"><div class="u-job__f"><picture><source type="image/avif" srcset="../img/m/furnace-new-480.avif 480w, ../img/m/furnace-new-800.avif 800w, ../img/m/furnace-new-900.avif 900w" sizes="(max-width: 860px) 100vw, 46vw"><source type="image/webp" srcset="../img/m/furnace-new-480.webp 480w, ../img/m/furnace-new-800.webp 800w, ../img/m/furnace-new-900.webp 900w" sizes="(max-width: 860px) 100vw, 46vw"><img src="../img/m/furnace-new-900.webp" alt="A furnace installed by wtech22 in a basement, with two white vent pipes rising from it and insulated ductwork beside it" width="900" height="508" loading="lazy" decoding="async" style="object-position:52% 50%"></picture></div><figcaption><b>wtech22 job</b><span>Furnace with white vent pipes and insulated ductwork, in a basement.</span></figcaption></figure>
+            <div class="u-calls" aria-hidden="true"></div></div>
+          <p class="u-tag" aria-hidden="true"><span class="lab"><b></b>Model</span><strong>Gas furnace</strong></p>
+          <p class="u-hint" aria-hidden="true"><span class="ha"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><span class="hc">Swipe up</span><span class="hf">Scroll</span> to open<span class="ht"> · drag to turn</span></span></span><span class="hb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Drag to turn</span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="u-parts"><p>The main parts</p><ol class="plist"></ol></div>
+    <div class="hw-wrap u-body">
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>How it works</p>
+        <ol class="hw-steps">
+          <li data-rise><i data-draw></i><em>01</em><p>The thermostat calls for heat. A small fan clears the burners, and a switch confirms the draft.</p></li>
+          <li data-rise><i data-draw></i><em>02</em><p>An igniter glows and the gas opens. A sensor must prove the flame within seconds, or the gas shuts off.</p></li>
+          <li data-rise><i data-draw></i><em>03</em><p>The blower pushes house air across the hot heat exchanger and out through your ducts.</p></li>
+        </ol>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>What to look for</p>
+        <ul class="signs">
+          <li data-rise><b>Yellow or flickering flames</b> where they should be a steady blue.<i data-draw></i></li>
+          <li data-rise><b>Soot</b> around the furnace or its flue pipe.<i data-draw></i></li>
+          <li data-rise><b>Water around a high-efficiency furnace:</b> often a clogged condensate drain line.<i data-draw></i></li>
+          <li data-rise><b>A blinking red light</b> on the control board. Write down the pattern.<i data-draw></i></li>
+          <li data-rise><b>Short cycling:</b> it shuts off before the house is warm. A clogged filter is a common cause.<i data-draw></i></li>
+        </ul>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>Sounds to notice</p>
+        <div class="snd" role="table" aria-label="Furnace sounds">
+          <div class="snd__h" role="row" data-rise><span role="columnheader">Sound</span><span role="columnheader">Often means</span><span role="columnheader">What to do</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">A bang when it starts</span><span class="snd__m" role="cell">Delayed ignition, which needs attention right away.</span><span class="snd__d" role="cell">Turn the furnace off and call.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">A high squeal or screech</span><span class="snd__m" role="cell">Trouble with the blower motor, often its bearings.</span><span class="snd__d" role="cell">Call for a repair.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">Rattling with vibration</span><span class="snd__m" role="cell">Not normal. It can come with a cracked heat exchanger.</span><span class="snd__d" role="cell">Call for service.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">Clicking, but no flame</span><span class="snd__m" role="cell">Often the igniter or the flame sensor.</span><span class="snd__d" role="cell">Check it's set to heat and the filter is clean, then call.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">A buzz</span><span class="snd__m" role="cell">A loose transformer, a failing capacitor or a worn motor. A soft hum is normal.</span><span class="snd__d" role="cell">Call if it's more than a hum.</span></div>
+        </div>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>Safety</p>
+        <ul class="safe">
+          <li data-rise><b>Smell rotten eggs, or hear a hiss near the furnace?</b> It can mean a gas leak. Leave now. Don't touch switches or use a phone inside; call the gas company or 911 from outside.</li>
+          <li data-rise><b>CO alarm sounding?</b> Get everyone out to fresh air, call 911, and stay out until responders say it's safe.</li>
+          <li data-rise><b>Keep the area around the furnace clear</b> of anything that burns, gasoline included.</li>
+        </ul>
+      </div>
+      <div class="u-close" data-rise>
+        <h3>Hearing one of these from the furnace?</h3>
+        <div class="u-close__act"><a class="btn dark" href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (475) 422-4628</a><a class="btn line" href="../book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Book online</a></div>
+      </div>
+      <p class="u-src">Sources: <a href="https://www.manualslib.com/manual/2734754/Bryant-912s.html?page=81" target="_blank" rel="noopener">Bryant 912S manual</a> · <a href="http://web.archive.org/web/20251204085950/https://www.energy.gov/energysaver/furnaces-and-boilers" target="_blank" rel="noopener">US DOE</a> · Trane: <a href="https://www.trane.com/residential/en/resources/troubleshooting/gas-furnaces/cracked-heat-exchanger/" target="_blank" rel="noopener">heat exchanger</a>, <a href="https://www.trane.com/residential/en/resources/troubleshooting/gas-furnaces/furnace-leaking-water/" target="_blank" rel="noopener">leaking water</a>, <a href="https://www.trane.com/residential/en/resources/troubleshooting/gas-furnaces/furnace-light-blinking/" target="_blank" rel="noopener">blinking light</a>, <a href="https://www.trane.com/residential/en/resources/troubleshooting/gas-furnaces/furnace-short-cycling/" target="_blank" rel="noopener">short cycling</a>, <a href="https://www.trane.com/residential/en/resources/troubleshooting/gas-furnaces/furnace-making-buzzing-noise/" target="_blank" rel="noopener">noises</a>, <a href="https://www.trane.com/residential/en/resources/troubleshooting/gas-furnaces/furnace-not-igniting/" target="_blank" rel="noopener">not igniting</a>, <a href="https://trane.com/residential/en/resources/blog/hvac-smells-and-noises-explained/" target="_blank" rel="noopener">smells and sounds</a> · <a href="https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas" target="_blank" rel="noopener">CT PURA</a> · <a href="https://www.eversource.com/content/general/residential/safety/smell-of-gas" target="_blank" rel="noopener">Eversource</a> · <a href="https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers" target="_blank" rel="noopener">CPSC</a> · <a href="https://www.manualslib.com/manual/867160/Rheem.html" target="_blank" rel="noopener">Rheem user manual</a></p>
+    </div>
+  </section>
+
+  <!-- ============================== BOILER ============================== -->
+  <section class="unit" id="boiler" data-unit="boiler" aria-labelledby="boiler-h">
+    <div class="hw-wrap u-leadwrap">
+      <div class="u-lead">
+        <p class="lab" data-rise><b></b><em class="u-num">02</em><span>Combi boiler</span></p>
+        <h2 id="boiler-h" data-lines>Warm radiators and a hot shower, from one wall unit.</h2>
+        <p data-rise>A combi boiler heats your home and makes hot water on demand. Here is how one unit shares the two jobs.</p>
+      </div>
+    </div>
+    <div class="u-film">
+      <div class="u-stage" role="group" aria-roledescription="turnable view" tabindex="0" aria-label="A model wall-hung combi boiler opening up: the front comes away to show the burner, the pump and the expansion tank. Scroll to open it; once its turning film is in, drag sideways or use the left and right arrow keys to turn it.">
+        <div class="u-in">
+          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i>
+            <figure class="u-job"><div class="u-job__f"><picture><source type="image/avif" srcset="../img/m/boiler-room-480.avif 480w, ../img/m/boiler-room-800.avif 800w, ../img/m/boiler-room-1024.avif 1024w" sizes="(max-width: 860px) 100vw, 46vw"><source type="image/webp" srcset="../img/m/boiler-room-480.webp 480w, ../img/m/boiler-room-800.webp 800w, ../img/m/boiler-room-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 46vw"><img src="../img/m/boiler-room-1024.webp" alt="A white Navien wall-hung boiler installed by wtech22, with new copper piping and pumps on a board beside it and a Heat-Flo hot water tank on the floor" width="1024" height="768" loading="lazy" decoding="async" style="object-position:8% 45%"></picture></div><figcaption><b>wtech22 job</b><span>Navien wall-hung boiler with copper piping and a hot water tank.</span></figcaption></figure>
+            <div class="u-calls" aria-hidden="true"></div></div>
+          <p class="u-tag" aria-hidden="true"><span class="lab"><b></b>Model</span><strong>Combi boiler</strong></p>
+          <p class="u-hint" aria-hidden="true"><span class="ha"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><span class="hc">Swipe up</span><span class="hf">Scroll</span> to open<span class="ht"> · drag to turn</span></span></span><span class="hb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Drag to turn</span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="u-parts"><p>The main parts</p><ol class="plist"></ol></div>
+    <div class="hw-wrap u-body">
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>How it works</p>
+        <ol class="hw-steps">
+          <li data-rise><i data-draw></i><em>01</em><p>The thermostat calls for heat and the boiler fires, heating the water for your radiators or baseboard.</p></li>
+          <li data-rise><i data-draw></i><em>02</em><p>Open a hot tap and a sensor feels the flow, so the boiler switches over to your hot water.</p></li>
+          <li data-rise><i data-draw></i><em>03</em><p>Close the tap and it goes back to heating. Heating pauses while hot water runs, and that's normal.</p></li>
+        </ol>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>What to look for</p>
+        <ul class="signs">
+          <li data-rise><b>Pressure higher than normal</b> on the gauge. Glance at it once a month.<i data-draw></i></li>
+          <li data-rise><b>A dripping relief valve.</b> It must be replaced, never plugged.<i data-draw></i></li>
+          <li data-rise><b>Lukewarm hot water.</b> Check the set temperature; the tap needs a steady flow to switch the boiler over.<i data-draw></i></li>
+          <li data-rise><b>An error code on the display.</b> Write it down, reset once, and call if it comes back.<i data-draw></i></li>
+          <li data-rise><b>Topping up the water often.</b> It usually points to a leak, and fresh water shortens a boiler's life.<i data-draw></i></li>
+        </ul>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>Sounds to notice</p>
+        <div class="snd" role="table" aria-label="Boiler sounds">
+          <div class="snd__h" role="row" data-rise><span role="columnheader">Sound</span><span role="columnheader">Often means</span><span role="columnheader">What to do</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">A rumble, like a kettle</span><span class="snd__m" role="cell">Limescale on the heat exchanger, or weak water flow.</span><span class="snd__d" role="cell">Call for an inspection.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">Banging or whistling</span><span class="snd__m" role="cell">Water overheating into steam.</span><span class="snd__d" role="cell">Call a technician soon.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">Gurgling</span><span class="snd__m" role="cell">Air trapped in the system.</span><span class="snd__d" role="cell">Check the gauge and have the air purged.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">A drone or a loud hum</span><span class="snd__m" role="cell">Often a failing pump, or water pressure that's too high.</span><span class="snd__d" role="cell">Call a technician.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">Clicking, then no flame</span><span class="snd__m" role="cell">The ignition failed, usually with a code on the display.</span><span class="snd__d" role="cell">Note the code, reset once, then call.</span></div>
+        </div>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>Safety</p>
+        <ul class="safe">
+          <li data-rise><b>Never turn the gas back on yourself</b> after a safety shut-off. The gas company does that.</li>
+          <li data-rise><b>Keep gasoline, solvents and glues out of the boiler's room.</b> Their fumes travel.</li>
+          <li data-rise><b>Have it inspected every year,</b> ideally at the start of the heating season.</li>
+        </ul>
+      </div>
+      <div class="u-close" data-rise>
+        <h3>Boiler making one of these sounds?</h3>
+        <div class="u-close__act"><a class="btn dark" href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (475) 422-4628</a><a class="btn line" href="../book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Book online</a></div>
+      </div>
+      <p class="u-src">Sources: Navien NCB-H <a href="https://res.cloudinary.com/dzhpkjoqj/Navien/NCB-H_Installation___Operation_Manual_EN_201130_xo5ni5.pdf" target="_blank" rel="noopener">installation manual</a> and <a href="https://www.navieninc.com/downloads/ncb-user-s-information-manual-en/download" target="_blank" rel="noopener">user manual</a> (other brands differ) · <a href="https://www.navieninc.com/residential/combi-boilers" target="_blank" rel="noopener">Navien combi boilers</a> · Vaillant: <a href="https://www.vaillant.com/en/advice/understand-technology/gas-boilers/boiler-kettling/" target="_blank" rel="noopener">kettling</a>, <a href="https://www.vaillant.co.uk/advice/understanding-heating-technology/boilers/why-is-my-boiler-making-a-noise/" target="_blank" rel="noopener">boiler noises</a> · <a href="https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas" target="_blank" rel="noopener">CT PURA</a></p>
+    </div>
+  </section>
+
+  <!-- ============================== HEAT PUMP ============================== -->
+  <section class="unit" id="heatpump" data-unit="heatpump" aria-labelledby="heatpump-h">
+    <div class="hw-wrap u-leadwrap">
+      <div class="u-lead">
+        <p class="lab" data-rise><b></b><em class="u-num">03</em><span>Heat pump</span></p>
+        <h2 id="heatpump-h" data-lines>Heat in winter and cool in summer, from one outdoor unit.</h2>
+        <p data-rise>A heat pump moves heat instead of making it: into the house in winter, out of it in summer.</p>
+      </div>
+    </div>
+    <div class="u-film">
+      <div class="u-stage" role="group" aria-roledescription="turnable view" tabindex="0" aria-label="A model outdoor heat pump opening up: its panels come away to show the fan, the coil and the compressor. Scroll to open it; once its turning film is in, drag sideways or use the left and right arrow keys to turn it.">
+        <div class="u-in">
+          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i>
+            <figure class="u-job"><div class="u-job__f"><picture><source type="image/avif" srcset="../img/m/hp-install-480.avif 480w, ../img/m/hp-install-768.avif 768w" sizes="(max-width: 860px) 100vw, 46vw"><source type="image/webp" srcset="../img/m/hp-install-480.webp 480w, ../img/m/hp-install-768.webp 768w" sizes="(max-width: 860px) 100vw, 46vw"><img src="../img/m/hp-install-768.webp" alt="A two-fan Mitsubishi heat pump outdoor unit installed by wtech22 on a white stand beside a gray clapboard house" width="768" height="1024" loading="lazy" decoding="async" style="object-position:50% 52%"></picture></div><figcaption><b>wtech22 job</b><span>Mitsubishi two-fan outdoor unit on a white stand.</span></figcaption></figure>
+            <div class="u-calls" aria-hidden="true"></div></div>
+          <p class="u-tag" aria-hidden="true"><span class="lab"><b></b>Model</span><strong>Heat pump</strong></p>
+          <p class="u-hint" aria-hidden="true"><span class="ha"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><span class="hc">Swipe up</span><span class="hf">Scroll</span> to open<span class="ht"> · drag to turn</span></span></span><span class="hb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Drag to turn</span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="u-parts"><p>The main parts</p><ol class="plist"></ol></div>
+    <div class="hw-wrap u-body">
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>How it works</p>
+        <ol class="hw-steps">
+          <li data-rise><i data-draw></i><em>01</em><p>Even cold outdoor air holds heat. The refrigerant in the outdoor coil soaks it up.</p></li>
+          <li data-rise><i data-draw></i><em>02</em><p>The compressor squeezes that refrigerant, raising its temperature, and the indoor coil hands the heat to your air.</p></li>
+          <li data-rise><i data-draw></i><em>03</em><p>In summer a reversing valve flips the flow, so the same unit carries heat out of the house.</p></li>
+        </ol>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>What to look for</p>
+        <ul class="signs">
+          <li data-rise><b>Frost in winter is normal;</b> a short defrost clears it. Call if ice covers the unit or won't clear.<i data-draw></i></li>
+          <li data-rise><b>Leaves, grass or snow against the unit.</b> Check it monthly and keep snow below the side panels.<i data-draw></i></li>
+          <li data-rise><b>Plants closer than 2 feet.</b> Trim them back so air can flow around it.<i data-draw></i></li>
+          <li data-rise><b>"AUX heat" on for more than an hour or two</b> when it's above 40°F outside.<i data-draw></i></li>
+          <li data-rise><b>Lukewarm air from the vents,</b> or a unit stuck in heating or cooling.<i data-draw></i></li>
+        </ul>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>Sounds to notice</p>
+        <div class="snd" role="table" aria-label="Heat pump sounds">
+          <div class="snd__h" role="row" data-rise><span role="columnheader">Sound</span><span role="columnheader">Often means</span><span role="columnheader">What to do</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">A whoosh as defrost starts and ends</span><span class="snd__m" role="cell">The normal defrost cycle.</span><span class="snd__d ok" role="cell">Nothing to do.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">A hum with the fan stopped, and steam</span><span class="snd__m" role="cell">Defrost again. It settles in a few minutes.</span><span class="snd__d ok" role="cell">Wait.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">A click or buzz when it switches heat and cool</span><span class="snd__m" role="cell">The reversing valve doing its job.</span><span class="snd__d ok" role="cell">Nothing to do.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">Grinding, screeching or banging</span><span class="snd__m" role="cell">Not normal: electrical trouble or a failing part.</span><span class="snd__d" role="cell">Switch it off and call.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">Hissing near the refrigerant lines</span><span class="snd__m" role="cell">Possibly a refrigerant leak.</span><span class="snd__d" role="cell">Shut it off and call.</span></div>
+        </div>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>Care</p>
+        <ul class="safe">
+          <li data-rise><b>Power off at the disconnect before clearing debris.</b> There may be more than one switch.</li>
+          <li data-rise><b>Don't chip ice off;</b> it can damage the coil. Switch the system off and call.</li>
+          <li data-rise><b>Never cover a heat pump.</b> It runs all year, and a cover traps moisture.</li>
+        </ul>
+      </div>
+      <div class="u-close" data-rise>
+        <h3>Hearing one of these outside?</h3>
+        <div class="u-close__act"><a class="btn dark" href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (475) 422-4628</a><a class="btn line" href="../book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Book online</a></div>
+      </div>
+      <p class="u-src">Sources: <a href="https://www.energystar.gov/products/air_source_heat_pumps" target="_blank" rel="noopener">ENERGY STAR</a> · <a href="https://www.carrier.com/residential/en/us/products/heat-pumps/what-is-a-heat-pump-how-does-it-work/" target="_blank" rel="noopener">Carrier</a> · Lennox: <a href="https://www.lennox.com/residential/lennox-life/consumer/heat-pump-reversing-valve" target="_blank" rel="noopener">reversing valve</a>, <a href="https://www.lennox.com/dA/822d45cf88/507657-01.pdf" target="_blank" rel="noopener">heat pump user guide</a> · Trane: <a href="https://www.trane.com/residential/en/resources/blog/what-is-heat-pump-defrost-cycle/" target="_blank" rel="noopener">defrost</a>, <a href="https://www.trane.com/residential/en/resources/blog/heat-pump-auxiliary-heat/" target="_blank" rel="noopener">aux heat</a>, <a href="https://www.trane.com/residential/en/resources/troubleshooting/heat-pumps/" target="_blank" rel="noopener">troubleshooting</a>, <a href="https://trane.com/residential/en/resources/blog/hvac-smells-and-noises-explained/" target="_blank" rel="noopener">sounds</a>, <a href="https://www.trane.com/residential/en/resources/troubleshooting/air-conditioners/evaporator-coil-is-frozen/" target="_blank" rel="noopener">ice</a>, <a href="https://www.manualslib.com/manual/676739/Trane-2twa0.html?page=4" target="_blank" rel="noopener">use and care</a> · <a href="https://www.shareddocs.com/hvac/docs/1011/Public/0E/42802500004.pdf" target="_blank" rel="noopener">ICP (Carrier) owner's guide</a> · <a href="http://web.archive.org/web/20241215045250/https://www.energy.gov/energysaver/maintaining-your-air-conditioner" target="_blank" rel="noopener">US DOE</a></p>
+    </div>
+  </section>
+
+  <!-- ============================== DUCTLESS MINI SPLIT ============================== -->
+  <section class="unit" id="minisplit" data-unit="minisplit" aria-labelledby="minisplit-h">
+    <div class="hw-wrap u-leadwrap">
+      <div class="u-lead">
+        <p class="lab" data-rise><b></b><em class="u-num">04</em><span>Ductless mini split</span></p>
+        <h2 id="minisplit-h" data-lines>The room that never feels right, fixed on its own.</h2>
+        <p data-rise>A ductless mini split heats and cools just the space it's in. With no ducts, there are no duct losses.</p>
+      </div>
+    </div>
+    <div class="u-film">
+      <div class="u-stage" role="group" aria-roledescription="turnable view" tabindex="0" aria-label="A model ductless wall unit opening up: the front panel lifts to show the filters, the coil and the blower wheel. Scroll to open it; once its turning film is in, drag sideways or use the left and right arrow keys to turn it.">
+        <div class="u-in">
+          <div class="u-cam"><canvas aria-hidden="true"></canvas><i class="u-light" aria-hidden="true"></i>
+            <figure class="u-job"><div class="u-job__f"><picture><source type="image/avif" srcset="../img/m/minisplit-head-480.avif 480w, ../img/m/minisplit-head-800.avif 800w" sizes="(max-width: 860px) 100vw, 46vw"><source type="image/webp" srcset="../img/m/minisplit-head-480.webp 480w, ../img/m/minisplit-head-800.webp 800w" sizes="(max-width: 860px) 100vw, 46vw"><img src="../img/m/minisplit-head-800.webp" alt="A white ductless wall unit installed by wtech22 high on a wall below an arched window, its front panel lifted to show the blue filters" width="800" height="800" loading="lazy" decoding="async" style="object-position:62% 50%"></picture></div><figcaption><b>wtech22 job</b><span>Ductless wall unit, front panel lifted to show the filters.</span></figcaption></figure>
+            <div class="u-calls" aria-hidden="true"></div></div>
+          <p class="u-tag" aria-hidden="true"><span class="lab"><b></b>Model</span><strong>Ductless mini split</strong></p>
+          <p class="u-hint" aria-hidden="true"><span class="ha"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><span class="hc">Swipe up</span><span class="hf">Scroll</span> to open<span class="ht"> · drag to turn</span></span></span><span class="hb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span>Drag to turn</span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="u-parts"><p>The main parts</p><ol class="plist"></ol></div>
+    <div class="hw-wrap u-body">
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>How it works</p>
+        <ol class="hw-steps">
+          <li data-rise><i data-draw></i><em>01</em><p>The wall unit draws room air in and blows it across a coil.</p></li>
+          <li data-rise><i data-draw></i><em>02</em><p>A refrigerant line carries the heat between that coil and the outdoor unit: in for winter, out for summer.</p></li>
+          <li data-rise><i data-draw></i><em>03</em><p>The coil also pulls water out of the air, and a drain hose carries it away.</p></li>
+        </ol>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>What to look for</p>
+        <ul class="signs">
+          <li data-rise><b>Dirty filters.</b> Clean them every 2 weeks; dirty filters help mold grow inside.<i data-draw></i></li>
+          <li data-rise><b>Water dripping from the wall unit.</b> Dirt can clog its drain: stop the unit and call.<i data-draw></i></li>
+          <li data-rise><b>A strange smell.</b> Clean the filters first; the unit can also pick up smells from the room.<i data-draw></i></li>
+          <li data-rise><b>The operation light blinking.</b> Stop using the unit and call.<i data-draw></i></li>
+          <li data-rise><b>Not heating or cooling</b> with clean filters and clear vents. It may be a refrigerant leak.<i data-draw></i></li>
+        </ul>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>Sounds to notice</p>
+        <div class="snd" role="table" aria-label="Mini split sounds">
+          <div class="snd__h" role="row" data-rise><span role="columnheader">Sound</span><span role="columnheader">Often means</span><span role="columnheader">What to do</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">Cracking or creaking</span><span class="snd__m" role="cell">The front panel expanding and shrinking as it warms and cools.</span><span class="snd__d ok" role="cell">Normal.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">Water flowing</span><span class="snd__m" role="cell">Refrigerant, or water the coil collected, moving inside.</span><span class="snd__d ok" role="cell">Normal.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">An occasional hiss</span><span class="snd__m" role="cell">The refrigerant's flow changing.</span><span class="snd__d ok" role="cell">Normal, unless it's constant.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">A click from the wall unit</span><span class="snd__m" role="cell">The fan or the compressor switching on or off.</span><span class="snd__d ok" role="cell">Normal.</span></div>
+          <div class="snd__r" role="row" data-rise><i data-draw></i><span class="snd__s" role="cell">A noise that's constant or getting worse</span><span class="snd__m" role="cell">Not normal operation.</span><span class="snd__d" role="cell">Stop the unit and call.</span></div>
+        </div>
+      </div>
+      <div class="grid2 blk2">
+        <p class="lab" data-rise><b></b>Care</p>
+        <ul class="safe">
+          <li data-rise><b>Switch off the power or the breaker</b> before you clean the filters or the front panel.</li>
+          <li data-rise><b>A burning smell?</b> Stop the unit, turn the breaker off, and call.</li>
+          <li data-rise><b>In winter, heat can pause up to 10 minutes</b> while the outdoor unit defrosts. That's normal.</li>
+        </ul>
+      </div>
+      <div class="u-close" data-rise>
+        <h3>Wall unit making one of these sounds?</h3>
+        <div class="u-close__act"><a class="btn dark" href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (475) 422-4628</a><a class="btn line" href="../book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Book online</a></div>
+      </div>
+      <p class="u-src">Sources: <a href="https://resource.bakerdist.com/is/content/Watscocom/Gemaire/mitsubishi_msz-gl12na-u1_article_1458549065642_en_uci.pdf" target="_blank" rel="noopener">Mitsubishi Electric MSZ-GL operating instructions</a> · <a href="https://www.trane.com/residential/en/resources/glossary/what-is-a-ductless-heat-pump/" target="_blank" rel="noopener">Trane, ductless heat pumps</a> · <a href="https://www.energystar.gov/products/ductless_heating_cooling" target="_blank" rel="noopener">ENERGY STAR</a> · <a href="http://web.archive.org/web/20240601115323/https://www.energy.gov/energysaver/ductless-mini-split-heat-pumps" target="_blank" rel="noopener">US DOE</a></p>
+    </div>
+  </section>
+  </div>
+  <div class="u-end" aria-hidden="true"></div>
+</main>
+<footer class="foot fv">
+  <div class="fv-top">
+    <div class="fv-brand">
+      <a href="../" class="fv-logo"><img src="../img/logo-h.webp" alt="wtech22 Heating and Cooling" width="718" height="152" loading="lazy"></a>
+      <p>Veteran-owned heating and cooling for Trumbull and Fairfield County since 2012, installed and serviced under CT License S1-0403521.</p>
+      <div class="fv-social"><a href="https://www.facebook.com/wilson.wtech22" target="_blank" rel="noopener" aria-label="wtech22 on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.tiktok.com/@wtech22_heatingandcool" target="_blank" rel="noopener" aria-label="wtech22 on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div>
+    </div>
+    <div class="fv-cols">
+      <div class="fv-col"><h4>Main links</h4><ul><li><a href="../services">Services</a></li><li><a href="../about-us">About us</a></li><li><a href="../gallery">Gallery</a></li><li><a href="../financing">Financing</a></li><li><a href="../blog">Blog</a></li></ul></div>
+      <div class="fv-col"><h4>Services</h4><ul><li><a href="../heat-pumps">Heat pumps</a></li><li><a href="../boilers">Boilers</a></li><li><a href="../furnaces">Furnaces</a></li><li><a href="../Commercial-Heating-and-Cooling">Commercial</a></li><li><a href="../hvac-maintenance">Maintenance</a></li></ul></div>
+      <div class="fv-col"><h4>Other info</h4><ul><li><a href="mailto:wsanchez@wtech22.com">wsanchez@wtech22.com</a></li><li><a href="tel:+14754224628">(475) 422-4628</a></li><li><a href="https://www.google.com/maps?cid=18257740628509021355" target="_blank" rel="noopener">18 Botsford Pl<br>Trumbull, CT 06611</a></li><li><a href="../book">Book a visit</a></li></ul></div>
+    </div>
+  </div>
+  <div class="fv-bar"><span>© 2026 WTECH22, LLC. All rights reserved.<!--gap:Hours: site, schema and Google disagree. Ask Wilson for office and emergency hours--></span><span>Veteran-owned · BBB A+ accredited · Se habla español</span></div>
+  <div class="fv-scene footer-skyline" aria-hidden="true"><picture><source type="image/avif" srcset="../img/m/footer-skyline-480.avif 480w, ../img/m/footer-skyline-800.avif 800w, ../img/m/footer-skyline-1280.avif 1280w, ../img/m/footer-skyline-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="../img/m/footer-skyline-480.webp 480w, ../img/m/footer-skyline-800.webp 800w, ../img/m/footer-skyline-1280.webp 1280w, ../img/m/footer-skyline-1920.webp 1920w" sizes="100vw"><img src="../img/m/footer-skyline-800.webp" alt="" width="6336" height="2688" loading="lazy" decoding="async"></picture></div>
+</footer>
+<div class="dock" aria-label="Call, book or ask"><a class="btn dark" href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</a><a class="btn light" href="../book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Book online</a><button type="button" class="dock-ask" data-assist aria-controls="assist-panel" aria-expanded="false" aria-label="Ask wtech22 a question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></button></div>
+<div class="assist" data-api="https://wtech22-assistant-production.up.railway.app" data-base="../">
+  <button type="button" class="assist-fab" aria-controls="assist-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg><span>Ask wtech22</span></button>
+  <section class="assist-panel" id="assist-panel" role="dialog" aria-labelledby="assist-h" hidden>
+    <header class="assist-hd"><div><h2 id="assist-h">Ask wtech22</h2><p>AI assistant · answers only from wtech22's verified information</p></div><button type="button" class="assist-x" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></header>
+    <div class="assist-log" aria-live="polite"></div>
+    <div class="assist-chips" aria-label="Suggested questions"></div>
+    <form class="assist-form"><label class="sr" for="assist-q">Your question</label><textarea id="assist-q" rows="1" maxlength="1000" placeholder="Ask about services, towns, financing…" enterkeyhint="send"></textarea><button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button></form>
+    <div class="assist-acts"><a href="tel:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</a><a href="sms:+14754224628"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a><a href="../book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Book online</a></div>
+  </section>
+</div>
+<script src="units.js"></script>
+</body>
+</html>

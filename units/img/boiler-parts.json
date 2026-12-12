@@ -1,0 +1,59 @@
+{
+ "unit": "boiler",
+ "aspect": "16:9",
+ "image": "r7-u-boiler-end.webp",
+ "film": "r7-u-boiler-open (last frame)",
+ "measuredOn": "the last frame of the open film (centres as fractions of width and height, top-left origin), measured with a 5% grid on the frame; the orbit film starts on this frame, so callouts hold at the open/orbit hand-off and fade as the orbit turns.",
+ "checkedOnFilm": "wtech22 branded film last frame, 2026-12-12",
+ "parts": [
+  {
+   "name": "Heat exchanger",
+   "line": "Passes the burner's heat into the water.",
+   "x": 0.333,
+   "y": 0.36
+  },
+  {
+   "name": "Burner",
+   "line": "A clean blue flame means good combustion.",
+   "x": 0.333,
+   "y": 0.47
+  },
+  {
+   "name": "Fan",
+   "line": "Feeds the burner air and pushes exhaust out the flue.",
+   "x": 0.385,
+   "y": 0.27
+  },
+  {
+   "name": "Circulating pump",
+   "line": "Moves hot water to the radiators.",
+   "x": 0.405,
+   "y": 0.445
+  },
+  {
+   "name": "Expansion vessel",
+   "line": "Gives heated water room to expand.",
+   "x": 0.395,
+   "y": 0.585
+  },
+  {
+   "name": "Control board",
+   "line": "Runs the boiler; the green light means all is well.",
+   "x": 0.34,
+   "y": 0.627
+  },
+  {
+   "name": "Pipework",
+   "line": "Gas in, heating flow and return, cold in, hot out.",
+   "x": 0.32,
+   "y": 0.77
+  }
+ ],
+ "phone": {
+  "mode": "letterbox",
+  "x0": 0.13,
+  "w": 0.56,
+  "bandHeight": 0.565,
+  "map": "phone_x = (x - x0) / w; phone_y = 0.5 + (y - 0.5) * bandHeight (the 16:9 band x0..x0+w is scaled to the phone width and centred; above and below it is padded backdrop)"
+ }
+}

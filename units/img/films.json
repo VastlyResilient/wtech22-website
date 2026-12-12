@@ -1,0 +1,351 @@
+{
+ "_readme": "Media contract for wtech22 demos/units (see ../NOTES.md). Paths are relative to this img/ folder. Provisional entries (n: 1) show keys.start dissolving into keys.end; replace them with real films (n > 1) and the page plays the frames with no code change.",
+ "furnace-open": {
+  "n": 120,
+  "provisional": false,
+  "d": "film-fu-open-d",
+  "m": "film-fu-open-m",
+  "pattern": "%03d.jpg",
+  "webpPattern": "%03d.webp",
+  "hd": {
+   "d": "film-fu-open-dh",
+   "m": "film-fu-open-mh",
+   "pattern": "%03d.webp"
+  },
+  "keys": {
+   "start": "film-fu-open-dh/000.webp",
+   "end": "film-fu-open-dh/119.webp",
+   "mStart": "film-fu-open-mh/000.webp",
+   "mEnd": "film-fu-open-mh/119.webp"
+  },
+  "parts": "furnace-parts.json",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.275,
+   "w": 0.46
+  },
+  "box": {
+   "d": {
+    "f0": [
+     0.4042,
+     0.5875,
+     0.2444,
+     0.9111
+    ],
+    "end": [
+     0.3458,
+     0.6417,
+     0.1407,
+     0.9037
+    ]
+   },
+   "m": {
+    "f0": [
+     0.2875,
+     0.675,
+     0.3279,
+     0.7752
+    ],
+    "end": [
+     0.1583,
+     0.7625,
+     0.2459,
+     0.7775
+    ]
+   }
+  },
+  "source": "flow-omni (Omni 1.2 Flash, Frames: branded WTECH22 still -> opened still), 4K upscale",
+  "take": "33f0cd1b, 4K, full 8 s, 120 frames",
+  "clips": [
+   "media/flow/units/4k-fu-open-33f0cd1b.mp4"
+  ]
+ },
+ "furnace-orbit": {
+  "n": 120,
+  "provisional": false,
+  "d": "film-fu-orbit-d",
+  "m": "film-fu-orbit-m",
+  "pattern": "%03d.jpg",
+  "webpPattern": "%03d.webp",
+  "hd": {
+   "d": "film-fu-orbit-dh",
+   "m": "film-fu-orbit-mh",
+   "pattern": "%03d.webp"
+  },
+  "startsOn": "film-fu-open last frame",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.275,
+   "w": 0.46
+  },
+  "orbit": {
+   "direction": "camera moves right",
+   "degrees": 45
+  },
+  "source": "flow-omni (Omni 1.2 Flash, start frame = last frame of the open pick), 4K upscale",
+  "take": "20ac8dc3, 4K, 120 frames",
+  "clips": [
+   "media/flow/units/4k-fu-orbit-20ac8dc3.mp4"
+  ]
+ },
+ "boiler-open": {
+  "n": 120,
+  "provisional": false,
+  "d": "film-bo-open-d",
+  "m": "film-bo-open-m",
+  "pattern": "%03d.jpg",
+  "webpPattern": "%03d.webp",
+  "hd": {
+   "d": "film-bo-open-dh",
+   "m": "film-bo-open-mh",
+   "pattern": "%03d.webp"
+  },
+  "keys": {
+   "start": "film-bo-open-dh/000.webp",
+   "end": "film-bo-open-dh/119.webp",
+   "mStart": "film-bo-open-mh/000.webp",
+   "mEnd": "film-bo-open-mh/119.webp"
+  },
+  "parts": "boiler-parts.json",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.13,
+   "w": 0.56
+  },
+  "box": {
+   "d": {
+    "f0": [
+     0.1375,
+     0.45,
+     0.1037,
+     0.9556
+    ],
+    "end": [
+     0.1542,
+     0.45,
+     0.1037,
+     0.9556
+    ]
+   },
+   "m": {
+    "f0": [
+     0.0542,
+     0.5667,
+     0.2787,
+     0.7518
+    ],
+    "end": [
+     0.0542,
+     0.5667,
+     0.2787,
+     0.7518
+    ]
+   }
+  },
+  "source": "flow-omni (Omni 1.2 Flash, Frames: branded WTECH22 still -> opened still), 4K upscale",
+  "take": "b6633f82, 4K, full 8 s, 120 frames",
+  "clips": [
+   "media/flow/units/4k-bo-open-b6633f82.mp4"
+  ]
+ },
+ "boiler-orbit": {
+  "n": 1,
+  "provisional": true,
+  "d": "boiler-orbit-d",
+  "m": "boiler-orbit-m",
+  "pattern": "f%03d.jpg",
+  "webpPattern": "f%03d.webp",
+  "hd": {
+   "d": "boiler-orbit-dh",
+   "m": "boiler-orbit-mh",
+   "pattern": "f%03d.webp"
+  },
+  "keys": {
+   "start": "film-bo-open-dh/119.webp"
+  },
+  "startsOn": "film-bo-open last frame",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.13,
+   "w": 0.56
+  },
+  "note": "No orbit in this test: both Omni takes (b8ede127, d04e9db9) jumped or morphed parts. n stays 1, so the boiler shows \"Scroll to open\" only."
+ },
+ "heatpump-open": {
+  "n": 120,
+  "provisional": false,
+  "d": "film-hp-open-d",
+  "m": "film-hp-open-m",
+  "pattern": "%03d.jpg",
+  "webpPattern": "%03d.webp",
+  "hd": {
+   "d": "film-hp-open-dh",
+   "m": "film-hp-open-mh",
+   "pattern": "%03d.webp"
+  },
+  "keys": {
+   "start": "film-hp-open-dh/000.webp",
+   "end": "film-hp-open-dh/119.webp",
+   "mStart": "film-hp-open-mh/000.webp",
+   "mEnd": "film-hp-open-mh/119.webp"
+  },
+  "parts": "heatpump-parts.json",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.12,
+   "w": 0.8
+  },
+  "box": {
+   "d": {
+    "f0": [
+     0.2708,
+     0.7292,
+     0.1556,
+     0.9111
+    ],
+    "end": [
+     0.2708,
+     0.7292,
+     0.0815,
+     0.9333
+    ]
+   },
+   "m": {
+    "f0": [
+     0.2333,
+     0.75,
+     0.3653,
+     0.6628
+    ],
+    "end": [
+     0.2333,
+     0.75,
+     0.3372,
+     0.6698
+    ]
+   }
+  },
+  "source": "flow-omni (Omni 1.2 Flash, Frames: branded WTECH22 still -> opened still), 4K upscale",
+  "take": "f730c57e, 4K, full 8 s, 120 frames",
+  "clips": [
+   "media/flow/units/4k-hp-open-f730c57e.mp4"
+  ]
+ },
+ "heatpump-orbit": {
+  "n": 120,
+  "provisional": false,
+  "d": "film-hp-orbit-d",
+  "m": "film-hp-orbit-m",
+  "pattern": "%03d.jpg",
+  "webpPattern": "%03d.webp",
+  "hd": {
+   "d": "film-hp-orbit-dh",
+   "m": "film-hp-orbit-mh",
+   "pattern": "%03d.webp"
+  },
+  "startsOn": "film-hp-open last frame",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.12,
+   "w": 0.8
+  },
+  "orbit": {
+   "direction": "camera moves right",
+   "degrees": 50
+  },
+  "source": "flow-omni (Omni 1.2 Flash, start frame = last frame of the open pick), 4K upscale",
+  "take": "b55dfe7b, 4K, 120 frames",
+  "clips": [
+   "media/flow/units/4k-hp-orbit-b55dfe7b.mp4"
+  ]
+ },
+ "minisplit-open": {
+  "n": 120,
+  "provisional": false,
+  "d": "film-ms-open-d",
+  "m": "film-ms-open-m",
+  "pattern": "%03d.jpg",
+  "webpPattern": "%03d.webp",
+  "hd": {
+   "d": "film-ms-open-dh",
+   "m": "film-ms-open-mh",
+   "pattern": "%03d.webp"
+  },
+  "keys": {
+   "start": "film-ms-open-dh/000.webp",
+   "end": "film-ms-open-dh/119.webp",
+   "mStart": "film-ms-open-mh/000.webp",
+   "mEnd": "film-ms-open-mh/119.webp"
+  },
+  "parts": "minisplit-parts.json",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.06,
+   "w": 0.94
+  },
+  "box": {
+   "d": {
+    "f0": [
+     0.1708,
+     0.7667,
+     0.2074,
+     0.7778
+    ],
+    "end": [
+     0.1792,
+     0.5292,
+     0.3185,
+     0.837
+    ]
+   },
+   "m": {
+    "f0": [
+     0.1167,
+     0.75,
+     0.4028,
+     0.5925
+    ],
+    "end": [
+     0.1292,
+     0.4958,
+     0.4379,
+     0.6136
+    ]
+   }
+  },
+  "source": "flow-omni (Omni 1.2 Flash, Frames: branded WTECH22 still -> opened still), 4K upscale",
+  "take": "a7ee77a2, 4K, full 8 s, 120 frames",
+  "clips": [
+   "media/flow/units/4k-ms-open-a7ee77a2.mp4"
+  ]
+ },
+ "minisplit-orbit": {
+  "n": 120,
+  "provisional": false,
+  "d": "film-ms-orbit-d",
+  "m": "film-ms-orbit-m",
+  "pattern": "%03d.jpg",
+  "webpPattern": "%03d.webp",
+  "hd": {
+   "d": "film-ms-orbit-dh",
+   "m": "film-ms-orbit-mh",
+   "pattern": "%03d.webp"
+  },
+  "startsOn": "film-ms-open last frame",
+  "phone": "letterbox",
+  "letterbox": {
+   "x0": 0.06,
+   "w": 0.94
+  },
+  "orbit": {
+   "direction": "camera moves left",
+   "degrees": 50
+  },
+  "source": "flow-omni (Omni 1.2 Flash, start frame = last frame of the open pick), 4K upscale",
+  "take": "bbc989cc, 4K, 120 frames",
+  "clips": [
+   "media/flow/units/4k-ms-orbit-bbc989cc.mp4"
+  ],
+  "turn": -1
+ }
+}
