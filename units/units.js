@@ -613,11 +613,31 @@ function drawFilm(u, f, fi, a) {
 }
 /* the stage at travel t (0-1): the open film, then the orbit film at the turn position u.p */
 /* portrait screens: how far the unit has stepped aside for the labels (0 full size, 1 beside the column) */
-const sideQ = t => sm(clamp((t - OPEN_END) / (ROOM_END - OPEN_END))) * (1 - sm(clamp((t - BACK_A) / (BACK_B - BACK_A))));
+/* Dec 12 fix (Bobby: "shaking up and down fast" on a phone): the step aside used to follow the scroll directly over ~130 px, so a
+   small finger movement near either end threw the whole unit between its two places. Now the scroll only decides WHICH place
+   (with a dead band, so hovering at the edge cannot flip it back and forth), and the unit glides there in its own time. */
+const SIDE_ON = (OPEN_END + ROOM_END) / 2, SIDE_OFF = (BACK_A + BACK_B) / 2, SIDE_HYS = 0.008;
+function sideTarget(u, t) {
+  const on = !!u.sideOn;
+  u.sideOn = on ? (t >= SIDE_ON - SIDE_HYS && t < SIDE_OFF + SIDE_HYS) : (t >= SIDE_ON + SIDE_HYS && t < SIDE_OFF - SIDE_HYS);
+  return u.sideOn ? 1 : 0;
+}
+function glideSide(u) {
+  if (u.qLoop) return; u.qLoop = true; let last = performance.now();
+  const step = now => {
+    const dt = Math.min(48, Math.max(1, now - last)); last = now;
+    u.qs += (u.qT - u.qs) * (1 - Math.exp(-dt / 150));
+    if (Math.abs(u.qT - u.qs) < 0.003) u.qs = u.qT;
+    paintUnit(u, u.t); paintCalls(u, u.t);
+    if (u.qs !== u.qT) requestAnimationFrame(step); else u.qLoop = false;
+  };
+  requestAnimationFrame(step);
+}
+const sideQ = u => sm(clamp(u.qs || 0));
 const openP = t => clamp((t - OPEN_START) / (OPEN_END - OPEN_START));
 function paintUnit(u, t) {
   let key;
-  u.q = u.side ? Math.round(sideQ(t) * 240) / 240 : 0;
+  u.q = u.side ? Math.round(sideQ(u) * 240) / 240 : 0;
   const qk = 'q' + u.q;
   if (u.n > 1) {
     const O = u.B && u.B.loaded ? u.B : null, jobs = [];
@@ -656,7 +676,8 @@ function paintUnit(u, t) {
 function paintCalls(u, t) {
   const N = u.nOn || 0; if (!N) return;
   let fade = u.B && u.B.n > 1 && t >= OPEN_END - BAND ? clamp(u.p / 0.1) : 0;
-  if (u.side) fade = Math.max(fade, sm(clamp((t - LAB_OUT) / (BACK_A - LAB_OUT))), 1 - clamp((t - (ROOM_END - 0.004)) / 0.004));
+  /* the labels point at the unit's place beside the column, so they show only once it has arrived there */
+  if (u.side) fade = Math.max(fade, sm(clamp((t - LAB_OUT) / (BACK_A - LAB_OUT))), 1 - clamp((u.q - 0.9) / 0.1));
   const span = (LAB_END - LAB_START) / N;
   u.co.forEach(c => {
     if (!c.ok) return;
@@ -929,6 +950,8 @@ function update(force) {
     set(u.stage, 'visibility', on ? 'visible' : 'hidden');
     if (!on) { setTurn(u, false); continue; }
     const t = clamp((y - u.top) / u.R); u.t = t;
+    const qT = u.side ? sideTarget(u, t) : 0;
+    if (u.qs === undefined || force) { u.qs = u.qT = qT; } else if (qT !== u.qT) { u.qT = qT; glideSide(u); }
     /* back in the open film: the turn is spent (the band above has already faded it out) */
     if (t < OPEN_END - BAND && (u.d || u.dT || u.v) && !u.dragging) { u.d = u.dT = u.v = 0; }
     const s = orbitS(t); clampD(u, s); u.p = clamp(s + u.d);
