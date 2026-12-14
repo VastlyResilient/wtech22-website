@@ -61,8 +61,8 @@
   ]
  },
  "furnace-orbit": {
-  "n": 120,
-  "provisional": false,
+  "n": 1,
+  "provisional": true,
   "d": "film-fu-orbit-d",
   "m": "film-fu-orbit-m",
   "pattern": "%03d.jpg",
@@ -86,7 +86,11 @@
   "take": "20ac8dc3, 4K, 120 frames",
   "clips": [
    "media/flow/units/4k-fu-orbit-20ac8dc3.mp4"
-  ]
+  ],
+  "held": {
+   "n": 120,
+   "why": "2026-12-13 vent pipe wrong in turn (Wilson); held until re-filmed"
+  }
  },
  "boiler-open": {
   "n": 120,
