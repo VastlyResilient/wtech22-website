@@ -1,59 +1,62 @@
 {
- "unit": "boiler",
- "aspect": "16:9",
- "image": "r7-u-boiler-end.webp",
- "film": "r7-u-boiler-open (last frame)",
- "measuredOn": "the last frame of the open film (centres as fractions of width and height, top-left origin), measured with a 5% grid on the frame; the orbit film starts on this frame, so callouts hold at the open/orbit hand-off and fade as the orbit turns.",
- "checkedOnFilm": "wtech22 branded film last frame, 2026-12-12",
- "parts": [
-  {
-   "name": "Heat exchanger",
-   "line": "Passes the burner's heat into the water.",
-   "x": 0.333,
-   "y": 0.36
-  },
-  {
-   "name": "Burner",
-   "line": "A clean blue flame means good combustion.",
-   "x": 0.333,
-   "y": 0.47
-  },
-  {
-   "name": "Fan",
-   "line": "Feeds the burner air and pushes exhaust out the flue.",
-   "x": 0.385,
-   "y": 0.27
-  },
-  {
-   "name": "Circulating pump",
-   "line": "Moves hot water to the radiators.",
-   "x": 0.405,
-   "y": 0.445
-  },
-  {
-   "name": "Expansion vessel",
-   "line": "Gives heated water room to expand.",
-   "x": 0.395,
-   "y": 0.585
-  },
-  {
-   "name": "Control board",
-   "line": "Runs the boiler; the green light means all is well.",
-   "x": 0.34,
-   "y": 0.627
-  },
-  {
-   "name": "Pipework",
-   "line": "Gas in, heating flow and return, cold in, hot out.",
-   "x": 0.32,
-   "y": 0.77
+  "unit": "boiler",
+  "aspect": "16:9",
+  "image": "film-bo-open-dh/119.webp",
+  "film": "wtech22 boiler open film, take B 4K (2026-12-13), last frame",
+  "measuredOn": "the last frame of the open film (centres as fractions of width and height, top-left origin), measured with a 1% grid on the frame; the orbit film starts on this frame, so callouts hold at the open/orbit hand-off and fade as the orbit turns.",
+  "checkedOnFilm": "2026-12-13 accuracy fix: front cover unclipped and lifted off its hooks (no hinge), set down on the floor; burner sealed inside the combustion chamber (no open flame, sight glass only); fan, flue, expansion vessel, pump",
+  "parts": [
+    {
+      "name": "Flue",
+      "x": 0.333,
+      "y": 0.18
+    },
+    {
+      "name": "Fan",
+      "x": 0.297,
+      "y": 0.31
+    },
+    {
+      "name": "Heat exchanger",
+      "x": 0.365,
+      "y": 0.278
+    },
+    {
+      "name": "Burner",
+      "x": 0.348,
+      "y": 0.338
+    },
+    {
+      "name": "Expansion vessel",
+      "x": 0.396,
+      "y": 0.333
+    },
+    {
+      "name": "Circulating pump",
+      "x": 0.388,
+      "y": 0.5
+    },
+    {
+      "name": "Control board",
+      "x": 0.34,
+      "y": 0.585
+    },
+    {
+      "name": "Pipework",
+      "x": 0.319,
+      "y": 0.769
+    },
+    {
+      "name": "Front casing",
+      "x": 0.13,
+      "y": 0.8
+    }
+  ],
+  "phone": {
+    "mode": "letterbox",
+    "x0": 0.055,
+    "w": 0.43,
+    "bandHeight": 0.7358,
+    "map": "phone_x = (x - x0) / w; phone_y = 0.5 + (y - 0.5) * bandHeight (the 16:9 band x0..x0+w is scaled to the phone width and centred; above and below it is padded backdrop)"
   }
- ],
- "phone": {
-  "mode": "letterbox",
-  "x0": 0.13,
-  "w": 0.56,
-  "bandHeight": 0.565,
-  "map": "phone_x = (x - x0) / w; phone_y = 0.5 + (y - 0.5) * bandHeight (the 16:9 band x0..x0+w is scaled to the phone width and centred; above and below it is padded backdrop)"
- }
 }

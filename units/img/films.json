@@ -28,41 +28,41 @@
    "d": {
     "f0": [
      0.4042,
-     0.5875,
-     0.2444,
-     0.9111
+     0.5958,
+     0.237,
+     0.8963
     ],
     "end": [
-     0.3458,
-     0.6417,
-     0.1407,
-     0.9037
+     0.2792,
+     0.5958,
+     0.2444,
+     0.8963
     ]
    },
    "m": {
     "f0": [
-     0.2875,
-     0.675,
-     0.3279,
-     0.7752
+     0.2833,
+     0.6917,
+     0.3021,
+     0.7705
     ],
     "end": [
-     0.1583,
-     0.7625,
-     0.2459,
-     0.7775
+     0.0167,
+     0.6917,
+     0.2998,
+     0.7705
     ]
    }
   },
-  "source": "flow-omni (Omni 1.2 Flash, Frames: branded WTECH22 still -> opened still), 4K upscale",
-  "take": "33f0cd1b, 4K, full 8 s, 120 frames",
+  "source": "flow-omni (Omni 1.2 Flash, Frames: corrected closed still fu4-closed-0 -> corrected open still fu3-open-1), 4K upscale",
+  "take": "2026-12-13 retake D, 4K, full 8 s, 120 frames",
   "clips": [
-   "media/flow/units/4k-fu-open-33f0cd1b.mp4"
+   "media/flow/units/4k-fu-open-D.mp4"
   ]
  },
  "furnace-orbit": {
-  "n": 1,
-  "provisional": true,
+  "n": 120,
+  "provisional": false,
   "d": "film-fu-orbit-d",
   "m": "film-fu-orbit-m",
   "pattern": "%03d.jpg",
@@ -80,17 +80,13 @@
   },
   "orbit": {
    "direction": "camera moves right",
-   "degrees": 45
+   "degrees": 20
   },
-  "source": "flow-omni (Omni 1.2 Flash, start frame = last frame of the open pick), 4K upscale",
-  "take": "20ac8dc3, 4K, 120 frames",
+  "source": "flow-omni (Omni 1.2 Flash, Frames: open still fu3-open-1 -> turned still fu-turn-0), 4K upscale",
+  "take": "2026-12-13 take B, 4K, 120 frames",
   "clips": [
-   "media/flow/units/4k-fu-orbit-20ac8dc3.mp4"
-  ],
-  "held": {
-   "n": 120,
-   "why": "2026-12-13 vent pipe wrong in turn (Wilson); held until re-filmed"
-  }
+   "media/flow/units/4k-fu-orbit-B.mp4"
+  ]
  },
  "boiler-open": {
   "n": 120,
@@ -113,8 +109,8 @@
   "parts": "boiler-parts.json",
   "phone": "letterbox",
   "letterbox": {
-   "x0": 0.13,
-   "w": 0.56
+   "x0": 0.055,
+   "w": 0.43
   },
   "box": {
    "d": {
@@ -125,31 +121,31 @@
      0.9556
     ],
     "end": [
-     0.1542,
+     0.0917,
      0.45,
      0.1037,
-     0.9556
+     0.9704
     ]
    },
    "m": {
     "f0": [
-     0.0542,
-     0.5667,
-     0.2787,
-     0.7518
+     0.2458,
+     0.9125,
+     0.2131,
+     0.829
     ],
     "end": [
-     0.0542,
-     0.5667,
-     0.2787,
-     0.7518
+     0.0958,
+     0.9125,
+     0.2131,
+     0.8431
     ]
    }
   },
-  "source": "flow-omni (Omni 1.2 Flash, Frames: branded WTECH22 still -> opened still), 4K upscale",
-  "take": "b6633f82, 4K, full 8 s, 120 frames",
+  "source": "flow-omni (Omni 1.2 Flash, Frames: page closed frame -> corrected open still bo2-open-0, lift-off cover, sealed burner), 4K upscale",
+  "take": "2026-12-13 retake B, 4K, full 8 s, 120 frames",
   "clips": [
-   "media/flow/units/4k-bo-open-b6633f82.mp4"
+   "media/flow/units/4k-bo-open-B.mp4"
   ]
  },
  "boiler-orbit": {
@@ -170,8 +166,8 @@
   "startsOn": "film-bo-open last frame",
   "phone": "letterbox",
   "letterbox": {
-   "x0": 0.13,
-   "w": 0.56
+   "x0": 0.055,
+   "w": 0.43
   },
   "note": "No orbit in this test: both Omni takes (b8ede127, d04e9db9) jumped or morphed parts. n stays 1, so the boiler shows \"Scroll to open\" only."
  },
@@ -209,30 +205,30 @@
     ],
     "end": [
      0.2708,
-     0.7292,
-     0.0815,
-     0.9333
+     0.7958,
+     0.1556,
+     0.9111
     ]
    },
    "m": {
     "f0": [
      0.2333,
-     0.75,
-     0.3653,
+     0.7458,
+     0.363,
      0.6628
     ],
     "end": [
      0.2333,
-     0.75,
-     0.3372,
-     0.6698
+     0.8375,
+     0.363,
+     0.6628
     ]
    }
   },
-  "source": "flow-omni (Omni 1.2 Flash, Frames: branded WTECH22 still -> opened still), 4K upscale",
-  "take": "f730c57e, 4K, full 8 s, 120 frames",
+  "source": "flow-omni (Omni 1.2 Flash, Frames: closed still hp2-closed-0 -> corrected open still hp3-open-0, curved corner service panel), 4K upscale",
+  "take": "2026-12-13 retake B, 4K, full 8 s, 120 frames",
   "clips": [
-   "media/flow/units/4k-hp-open-f730c57e.mp4"
+   "media/flow/units/4k-hp-open-B2.mp4"
   ]
  },
  "heatpump-orbit": {
@@ -254,13 +250,13 @@
    "w": 0.8
   },
   "orbit": {
-   "direction": "camera moves right",
-   "degrees": 50
+   "direction": "camera moves left",
+   "degrees": 20
   },
-  "source": "flow-omni (Omni 1.2 Flash, start frame = last frame of the open pick), 4K upscale",
-  "take": "b55dfe7b, 4K, 120 frames",
+  "source": "flow-omni (Omni 1.2 Flash, Frames: open still hp3-open-0 -> turned still hp-turn-1), 4K upscale",
+  "take": "2026-12-13 take B, 4K, 120 frames",
   "clips": [
-   "media/flow/units/4k-hp-orbit-b55dfe7b.mp4"
+   "media/flow/units/4k-hp-orbit-B.mp4"
   ]
  },
  "minisplit-open": {
@@ -296,10 +292,10 @@
      0.7778
     ],
     "end": [
-     0.1792,
-     0.5292,
-     0.3185,
-     0.837
+     0.1708,
+     0.85,
+     0.1407,
+     0.7778
     ]
    },
    "m": {
@@ -310,17 +306,17 @@
      0.5925
     ],
     "end": [
-     0.1292,
-     0.4958,
-     0.4379,
-     0.6136
+     0.1167,
+     0.7417,
+     0.3794,
+     0.5925
     ]
    }
   },
-  "source": "flow-omni (Omni 1.2 Flash, Frames: branded WTECH22 still -> opened still), 4K upscale",
-  "take": "a7ee77a2, 4K, full 8 s, 120 frames",
+  "source": "flow-omni (Omni 1.2 Flash, Frames: page closed frame -> corrected open still ms2-open-1), 4K upscale",
+  "take": "2026-12-13 retake A, 4K, full 8 s, 120 frames",
   "clips": [
-   "media/flow/units/4k-ms-open-a7ee77a2.mp4"
+   "media/flow/units/4k-ms-open-A.mp4"
   ]
  },
  "minisplit-orbit": {
@@ -343,12 +339,12 @@
   },
   "orbit": {
    "direction": "camera moves left",
-   "degrees": 50
+   "degrees": 25
   },
-  "source": "flow-omni (Omni 1.2 Flash, start frame = last frame of the open pick), 4K upscale",
-  "take": "bbc989cc, 4K, 120 frames",
+  "source": "flow-omni (Omni 1.2 Flash, Frames: open still ms2-open-1 -> turned still ms-turn-0), 4K upscale",
+  "take": "2026-12-13 take A, 4K, 120 frames",
   "clips": [
-   "media/flow/units/4k-ms-orbit-bbc989cc.mp4"
+   "media/flow/units/4k-ms-orbit-A.mp4"
   ],
   "turn": -1
  }

@@ -1,59 +1,52 @@
 {
- "unit": "heatpump",
- "aspect": "16:9",
- "image": "r7-u-heatpump-end.webp",
- "film": "r7-u-heatpump-open (last frame = take frame 134)",
- "measuredOn": "the last frame of the open film (centres as fractions of width and height, top-left origin), measured with a 5% grid on the frame; the orbit film starts on this frame, so callouts hold at the open/orbit hand-off and fade as the orbit turns.",
- "checkedOnFilm": "wtech22 film-hp-open f730c57e last frame, 2026-12-12",
- "parts": [
-  {
-   "name": "Fan guard",
-   "line": "Lifted here to show the fan underneath.",
-   "x": 0.58,
-   "y": 0.145
-  },
-  {
-   "name": "Fan",
-   "line": "Moves outdoor air across the coil.",
-   "x": 0.495,
-   "y": 0.25
-  },
-  {
-   "name": "Compressor",
-   "line": "The heart of the system: it pumps the refrigerant.",
-   "x": 0.44,
-   "y": 0.56
-  },
-  {
-   "name": "Reversing valve",
-   "line": "Switches the unit between heating and cooling.",
-   "x": 0.52,
-   "y": 0.53
-  },
-  {
-   "name": "Outdoor coil",
-   "line": "Trades heat with the outside air; it sweats in summer.",
-   "x": 0.6,
-   "y": 0.47
-  },
-  {
-   "name": "Service valves",
-   "line": "Where the copper line set runs into the house.",
-   "x": 0.68,
-   "y": 0.635
-  },
-  {
-   "name": "Service panel",
-   "line": "Opens for a technician to reach the controls.",
-   "x": 0.36,
-   "y": 0.56
+  "unit": "heatpump",
+  "aspect": "16:9",
+  "image": "film-hp-open-dh/119.webp",
+  "film": "wtech22 heat pump open film, take B 4K (2026-12-13), last frame",
+  "measuredOn": "the last frame of the open film (centres as fractions of width and height, top-left origin), measured with a 1% grid on the frame; the orbit film starts on this frame, so callouts hold at the open/orbit hand-off and fade as the orbit turns.",
+  "checkedOnFilm": "2026-12-13 accuracy fix: curved corner service panel lifted off and leaning; contactor, capacitor, defrost board, scroll compressor, reversing valve, accumulator, service valves; top grille stays on",
+  "parts": [
+    {
+      "name": "Fan guard",
+      "x": 0.555,
+      "y": 0.205
+    },
+    {
+      "name": "Defrost control board",
+      "x": 0.595,
+      "y": 0.38
+    },
+    {
+      "name": "Compressor",
+      "x": 0.535,
+      "y": 0.585
+    },
+    {
+      "name": "Reversing valve",
+      "x": 0.565,
+      "y": 0.63
+    },
+    {
+      "name": "Service valves",
+      "x": 0.685,
+      "y": 0.64
+    },
+    {
+      "name": "Outdoor coil",
+      "x": 0.4,
+      "y": 0.5
+    },
+    {
+      "name": "Service panel",
+      "x": 0.735,
+      "y": 0.48
+    }
+  ],
+  "phone": {
+    "mode": "letterbox",
+    "x0": 0.12,
+    "w": 0.8,
+    "bandHeight": 0.3955,
+    "map": "phone_x = (x - x0) / w; phone_y = 0.5 + (y - 0.5) * bandHeight (the 16:9 band x0..x0+w is scaled to the phone width and centred; above and below it is padded backdrop)"
   }
- ],
- "phone": {
-  "mode": "letterbox",
-  "x0": 0.12,
-  "w": 0.8,
-  "bandHeight": 0.3955,
-  "map": "phone_x = (x - x0) / w; phone_y = 0.5 + (y - 0.5) * bandHeight (the 16:9 band x0..x0+w is scaled to the phone width and centred; above and below it is padded backdrop)"
- }
 }
